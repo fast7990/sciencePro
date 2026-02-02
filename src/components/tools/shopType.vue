@@ -3,23 +3,23 @@
     <el-form label-width="120px">
       <el-col :span="8">
         <el-form-item :label="!isEqt ? '服务类目：' : '实物商品类目：'" class="changeBox">
-          <el-select class="sle1" @change="oneChange" v-model="one" placeholder="请选择" clearable>
-            <el-option v-for="item in oneBox" :key="item.id" :label="item.name" :value="item.id"></el-option>
+          <el-select v-model="one" class="sle1" placeholder="请选择" clearable @change="oneChange">
+            <el-option v-for="item in oneBox" :key="item.id" :label="item.name" :value="item.id" />
           </el-select>
         </el-form-item>
       </el-col>
       <el-col :span="6">
-        <el-select class="sle1" v-model="two" @change="twoChange" placeholder="请选择" clearable>
-          <el-option v-for="item in twoBox" :key="item.id" :label="item.name" :value="item.id"></el-option>
+        <el-select v-model="two" class="sle1" placeholder="请选择" clearable @change="twoChange">
+          <el-option v-for="item in twoBox" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-col>
       <el-col :span="6">
-        <el-select class="sle1" v-model="three" @change="threeChange" placeholder="请选择" clearable>
-          <el-option v-for="item in threeBox" :key="item.id" :label="item.name" :value="item"></el-option>
+        <el-select v-model="three" class="sle1" placeholder="请选择" clearable @change="threeChange">
+          <el-option v-for="item in threeBox" :key="item.id" :label="item.name" :value="item" />
         </el-select>
       </el-col>
       <el-col :span="4">
-        <el-button v-if='isShow' @click='addType'>添加</el-button>
+        <el-button v-if="isShow" @click="addType">添加</el-button>
       </el-col>
     </el-form>
   </el-row>
@@ -28,6 +28,20 @@
 <script>
 import { productApi, orderApi } from '@/api'
 export default {
+  props: {
+    isShow: {
+      type: Boolean,
+      default() {
+        return true
+      }
+    },
+    isEqt: {
+      type: Boolean,
+      default() {
+        return true
+      }
+    }
+  },
   data() {
     return {
       typeTree: [],
@@ -38,24 +52,10 @@ export default {
       three: null,
       result: null,
       threeBox: []
-    };
-  },
-  props: {
-    isShow: {
-      type: Boolean,
-      default () {
-        return true
-      }
-    },
-    isEqt: {
-      type: Boolean,
-      default () {
-        return true
-      }
     }
   },
   mounted() {
-    this.getTypeTree();
+    this.getTypeTree()
   },
   methods: {
     // 添加类目
@@ -64,7 +64,7 @@ export default {
       this.two = null
       this.three = null
     },
-    addType () {
+    addType() {
       if (this.result !== null) {
         this.$emit('typeChange', this.result)
       }
@@ -74,9 +74,9 @@ export default {
       this.two = null
       this.oneBox.forEach(val => {
         if (val.id === this.one) {
-          this.twoBox = val.child;
+          this.twoBox = val.child
         }
-      });
+      })
       this.$emit('ThreeChange', {
         one: this.one,
         two: this.two,
@@ -87,16 +87,16 @@ export default {
       // this.three = null
       this.twoBox.forEach(val => {
         if (val.id === this.two) {
-          this.threeBox = val.child;
+          this.threeBox = val.child
         }
-      });
+      })
       this.$emit('ThreeChange', {
         one: this.one,
         two: this.two,
         three: this.three
       })
     },
-    threeChange (val) {
+    threeChange(val) {
       this.result = this.three
       this.three = this.three.name
       this.$emit('ThreeChange', {
@@ -107,7 +107,7 @@ export default {
     },
     // 获取目录树
     async getTypeTree() {
-      let params = {
+      const params = {
         bizParam: {
           enable: 1,
           isProduct: null,
@@ -117,7 +117,7 @@ export default {
         id: 0,
         ip: 'string'
       }
-      let params2 = {
+      const params2 = {
         banner: null,
         contentDesc: null,
         createTime: null,
@@ -146,11 +146,9 @@ export default {
         }
       } catch (err) {
         console.error(err)
-      } finally {
-
       }
     }
   }
-};
+}
 </script>
 

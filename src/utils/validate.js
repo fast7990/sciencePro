@@ -1,6 +1,6 @@
 /*
- * @Descripttion: 
- * @version: 
+ * @Descripttion:
+ * @version:
  * @Author: sueRimn
  * @Date: 2021-04-15 22:27:53
  * @LastEditors: sueRimn
@@ -25,5 +25,5 @@ export function isExternal(path) {
 export function validUsername(str) {
   // const valid_map = ['admin', 'editor']
   // return valid_map.indexOf(str.trim()) >= 0
-  return str != ""
+  return str !== ''
 }

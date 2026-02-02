@@ -1,6 +1,6 @@
 /*
- * @Descripttion: 
- * @version: 
+ * @Descripttion:
+ * @version:
  * @Author: sueRimn
  * @Date: 2021-04-15 22:27:53
  * @LastEditors: sueRimn
@@ -13,66 +13,66 @@ import NProgress from 'nprogress' // progress bar
 import 'nprogress/nprogress.css' // progress bar style
 import { getToken, setToken, removeToken } from '@/utils/auth' // get token from cookie
 import getPageTitle from '@/utils/get-page-title'
-import { checkLogin } from "@/api/user";
+import { checkLogin } from '@/api/user'
 NProgress.configure({ showSpinner: false }) // NProgress Configuration
 
 const whiteList = ['/login'] // no redirect whitelist
 
 router.beforeEach(async(to, from, next) => {
-    // start progress bar
-    NProgress.start()
-    console.log(111)
-        // set page title
-    document.title = getPageTitle(to.meta.title)
-    let checkLoginResult = await checkLogin();
-    if (checkLoginResult.succ) {
-        store.dispatch("user/setUserInfo", checkLoginResult)
-        setToken(checkLoginResult.roleID)
+  // start progress bar
+  NProgress.start()
+  console.log(111)
+  // set page title
+  document.title = getPageTitle(to.meta.title)
+  const checkLoginResult = await checkLogin()
+  if (checkLoginResult.succ) {
+    store.dispatch('user/setUserInfo', checkLoginResult)
+    setToken(checkLoginResult.roleID)
+  } else {
+    removeToken()
+  }
+  // determine whether the user has logged in
+  const hasToken = getToken()
+
+  if (!isNaN(hasToken) && hasToken > -1) {
+    if (to.path === '/login') {
+      // if is logged in, redirect to the home page
+      next({ path: '/' })
+      NProgress.done()
     } else {
-        removeToken()
-    }
-    // determine whether the user has logged in
-    const hasToken = getToken()
+      const roleID = store.getters.roleID
+      if (roleID > -1) {
+        next()
+      } else {
+        try {
+          // get user info
+          await store.dispatch('user/getInfo')
 
-    if (!isNaN(hasToken) && hasToken > -1) {
-        if (to.path === '/login') {
-            // if is logged in, redirect to the home page
-            next({ path: '/' })
-            NProgress.done()
-        } else {
-            const roleID = store.getters.roleID
-            if (roleID > -1) {
-                next()
-            } else {
-                try {
-                    // get user info
-                    await store.dispatch('user/getInfo')
-
-                    next()
-                } catch (error) {
-                    // remove token and go to login page to re-login
-                    await store.dispatch('user/resetToken')
-                    Message.error(error || 'Has Error')
-                    next(`/login?redirect=${to.path}`)
-                    NProgress.done()
-                }
-            }
+          next()
+        } catch (error) {
+          // remove token and go to login page to re-login
+          await store.dispatch('user/resetToken')
+          Message.error(error || 'Has Error')
+          next(`/login?redirect=${to.path}`)
+          NProgress.done()
         }
+      }
+    }
+  } else {
+    /* has no token*/
+
+    if (whiteList.indexOf(to.path) !== -1) {
+      // in the free login whitelist, go directly
+      next()
     } else {
-        /* has no token*/
-
-        if (whiteList.indexOf(to.path) !== -1) {
-            // in the free login whitelist, go directly
-            next()
-        } else {
-            // other pages that do not have permission to access are redirected to the login page.
-            next(`/login?redirect=${to.path}`)
-            NProgress.done()
-        }
+      // other pages that do not have permission to access are redirected to the login page.
+      next(`/login?redirect=${to.path}`)
+      NProgress.done()
     }
+  }
 })
 
 router.afterEach(() => {
-    // finish progress bar
-    NProgress.done()
+  // finish progress bar
+  NProgress.done()
 })

@@ -8,7 +8,6 @@
  */
 import request from '@/utils/request'
 
-
 /**
  * @name:
  * @test: test font
@@ -24,14 +23,13 @@ export function login(data) {
   })
 }
 
-
 /** 用户操作
  * @name:
  * @test: test font
  * @msg:
  * @param {*}
  * @return {*}
- * 
+ *
  * # 查询用户
    # departid参数不填写时返回所有用户
       data = {

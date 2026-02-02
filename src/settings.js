@@ -1,6 +1,6 @@
 /*
- * @Descripttion: 
- * @version: 
+ * @Descripttion:
+ * @version:
  * @Author: sueRimn
  * @Date: 2021-04-15 22:27:53
  * @LastEditors: sueRimn
@@ -8,17 +8,17 @@
  */
 module.exports = {
 
-    title: '教育部考试中心项目管理系统',
+  title: '教育部考试中心项目管理系统',
 
-    /**
+  /**
      * @type {boolean} true | false
      * @description Whether fix the header
      */
-    fixedHeader: false,
+  fixedHeader: false,
 
-    /**
+  /**
      * @type {boolean} true | false
      * @description Whether show the logo in sidebar
      */
-    sidebarLogo: false
+  sidebarLogo: false
 }
