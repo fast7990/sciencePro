@@ -4,9 +4,9 @@ export default {
   props: ['row', 'render'],
   render: (h, ctx) => {
     const params = {
-      row: ctx.props.row,
-    };
-    return ctx.props.render(h, params);
+      row: ctx.props.row
+    }
+    return ctx.props.render(h, params)
   }
-};
+}
 </script>

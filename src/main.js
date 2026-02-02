@@ -1,6 +1,6 @@
 /*
- * @Descripttion: 
- * @version: 
+ * @Descripttion:
+ * @version:
  * @Author: sueRimn
  * @Date: 2021-04-16 20:24:57
  * @LastEditors: sueRimn
@@ -33,29 +33,29 @@ import * as filters from './filters' // global filters
  * please remove it before going online ! ! !
  */
 if (process.env.NODE_ENV === 'production') {
-    const { mockXHR } = require('../mock')
-    mockXHR()
+  const { mockXHR } = require('../mock')
+  mockXHR()
 }
 
 // set ElementUI lang to EN
 Vue.use(ElementUI, {
-        size: Cookies.get('size') || 'medium', // set element-ui default size
-        i18n: (key, value) => i18n.t(key, value)
-    })
-    // 如果想要中文版 element-ui，按如下方式声明
-    // Vue.use(ElementUI)
+  size: Cookies.get('size') || 'medium', // set element-ui default size
+  i18n: (key, value) => i18n.t(key, value)
+})
+// 如果想要中文版 element-ui，按如下方式声明
+// Vue.use(ElementUI)
 
 // register global utility filters
 Object.keys(filters).forEach(key => {
-    Vue.filter(key, filters[key])
+  Vue.filter(key, filters[key])
 })
 
 Vue.config.productionTip = false
 
 new Vue({
-    el: '#app',
-    router,
-    store,
-    i18n,
-    render: h => h(App)
+  el: '#app',
+  router,
+  store,
+  i18n,
+  render: h => h(App)
 })

@@ -2,26 +2,23 @@
   <el-card class="search-card" :body-style="{ padding: 0 }">
     <div slot="header" class="clearfix search-header" @click="handleClick">
       <span>{{ title }}</span>
-      <i class="icon el-icon-minus" v-if="showMyField"></i>
-      <i class="icon el-icon-plus" v-else></i>
+      <i v-if="showMyField" class="icon el-icon-minus" />
+      <i v-else class="icon el-icon-plus" />
     </div>
-    <slot name="nohide"></slot>
+    <slot name="nohide" />
     <el-collapse-transition>
       <div v-show="showMyField">
         <div class="body"> <!-- To fix element collapse transition bug. -->
-          <slot></slot>
+          <slot />
         </div>
       </div>
     </el-collapse-transition>
-    <slot name="button"></slot>
+    <slot name="button" />
   </el-card>
 </template>
 
 <script>
 export default {
-  data: () => ({
-    showMyField: true
-  }),
 
   props: {
     title: {
@@ -35,14 +32,17 @@ export default {
       default: false
     }
   },
+  data: () => ({
+    showMyField: true
+  }),
+  mounted() {
+    this.showMyField = this.showField
+  },
 
   methods: {
     handleClick() {
       this.showMyField = !this.showMyField
     }
-  },
-  mounted() {
-    this.showMyField = this.showField
   }
 }
 </script>
